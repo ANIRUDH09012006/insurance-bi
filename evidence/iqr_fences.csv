@@ -1,0 +1,3 @@
+type,segments,q1_cents,q3_cents,lower_cents,upper_cents
+inpatient,66230,400000.0,1100000.0,-650000.0,2150000.0
+outpatient,781031,4000.0,20000.0,-20000.0,44000.0

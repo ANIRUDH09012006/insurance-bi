@@ -1,0 +1,19 @@
+{
+  "enrolled_people": "Distinct persons in accepted beneficiary-year dimension.",
+  "enrolled_beneficiary_years": "Rows in accepted beneficiary-year dimension.",
+  "claim_segments": "Rows in fact at (claim type, claim ID, segment) grain.",
+  "unique_claims": "Distinct (claim type, claim ID) combinations.",
+  "claiming_people": "Distinct accepted beneficiary IDs in filtered facts.",
+  "claiming_beneficiary_years": "Distinct (beneficiary ID, coverage year) in filtered facts.",
+  "record_payment_cents": "Exact sum of the source CLM_PMT_AMT field in cents; not total Medicare spending.",
+  "mean_segment_cents": "Arithmetic mean record payment cents per accepted claim segment.",
+  "median_segment_cents": "Median of accepted record payment cents, average of middle two if even.",
+  "zero_payment_segments": "Count of accepted segments with zero record payment.",
+  "negative_adjustment_segments": "Count of accepted segments with negative record payment.",
+  "identified_providers": "Distinct nonblank source provider codes.",
+  "mean_span_days": "Mean calendar-day difference between claim end and start; not clinical length of stay.",
+  "segments_per_beneficiary_year": "Claim segments / beneficiary-years; displayed only for aligned filters.",
+  "claims_per_beneficiary_year": "Distinct claim IDs by type / beneficiary-years; only aligned filters.",
+  "claiming_beneficiary_year_share_pct": "Claiming beneficiary-years / all eligible beneficiary-years \u00d7 100.",
+  "negative_adjustment_cents": "Sum of accepted negative record payments in signed cents."
+}

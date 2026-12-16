@@ -1,6 +1,3 @@
-metric,value,unit,mode
-fixture_records,3,count,fixture
-quality_dimensions,5,count,fixture
-payment_cents,600,cents,fixture
-tests_passed,2,count,fixture
-power_bi_dashboards,,count,blocked
+run,source_rows,accepted_claim_segments,beneficiary_years,quarantined_rows,seconds,peak_process_rss_mib
+1,1202914,847261,343858,11795,60.963,104.74
+2,1202914,847261,343858,11795,60.811,104.91

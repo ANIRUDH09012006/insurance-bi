@@ -1,0 +1,6 @@
+id,type,year,member,raw,accepted,quarantined
+1,beneficiary,2008,DE1_0_2008_Beneficiary_Summary_File_Sample_2.csv,116395,116395,0
+2,beneficiary,2009,DE1_0_2009_Beneficiary_Summary_File_Sample_2.csv,114618,114618,0
+3,beneficiary,2010,DE1_0_2010_Beneficiary_Summary_File_Sample_2.csv,112845,112845,0
+4,inpatient,,DE1_0_2008_to_2010_Inpatient_Claims_Sample_2.csv,66494,66230,264
+5,outpatient,,DE1_0_2008_to_2010_Outpatient_Claims_Sample_2.csv,792562,781031,11531

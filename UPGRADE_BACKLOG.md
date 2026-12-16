@@ -1,7 +1,9 @@
 # Upgrade backlog
 
-- CMS DE-SynPUF lawful acquisition, five-file ETL, full staging/quarantine and SQL KPI views.
-- Power BI Desktop: build and verify five functional `.pbix` dashboards against SQLite and Streamlit values; currently blocked because Power BI Desktop is not installed.
-- Complete Streamlit/Plotly five-page dashboard and export package.
-
-Dependencies: pandas/NumPy/SQLite/Streamlit/Plotly core installed; Power BI Desktop manual installation is required for the mandatory desktop gate.
+- Native Power BI Desktop verification: no Windows/Desktop available; recreate from SQL exports and validate against the actual evidence ([handoff](docs/POWER_BI.md)). No verified PBIX.
+- Direct fact/dimension CSV export for a temporal Power BI star model and verified DAX measures. Existing exports are aggregate-only.
+- Queue carrier and prescription events only as an explicit separate schema/grain. The benchmark covers two facility claim types, not the entire CMS sample's eight files or all Medicare.
+- Add dictionary-backed reference code checks, independent claim ground truth (not public), unit-level accuracy, ongoing source freshness and verified true clinical length of stay. IQR signals are not a substitute for accuracy or fraud detection.
+- Include per-field completeness/validity cause breakdowns, row-level quarantine export to local-only storage, and source-specific quality files if needed. Currently separate rule traces are in SQLite.
+- Include independently selected enrollment age filters and optional diagnostic mapping. Current page shows age at service, not enrollment age.
+- Add further hardware/repeated performance runs, full browser visual regression and a laptop/Windows reproducibility run if required. No comparative speed-up claim.

@@ -1,0 +1,10 @@
+dimension,kind,affected,eligible,rate_pct,duplicate_groups,surplus_rows
+completeness,beneficiary,0,343858,0.0,,
+completeness,claim,11261,859056,1.3108574993946844,,
+uniqueness,beneficiary,0,343858,0.0,0,0
+uniqueness,claim,0,859056,0.0,0,0
+validity,beneficiary,0,343858,0.0,,
+validity,claim,534,859056,0.06216125607643739,,
+consistency,claim,0,847795,0.0,,
+referential_integrity,claim,0,847261,0.0,,
+outlier_monitoring,claim,117300,847261,13.844612226928891,,

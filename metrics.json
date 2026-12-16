@@ -1,1 +1,52 @@
-{"mode":"fixture","records":3,"quality_dimensions":5,"payment_cents":600,"tests_passed":2,"power_bi_dashboards":null,"status":"PARTIAL"}
+{
+  "source": "CMS DE-SynPUF 2008\u20132010 (public synthetic, not actual patient records)",
+  "source_page": "https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-2",
+  "sample": 2,
+  "source_rows": 1202914,
+  "accepted_rows": 1191119,
+  "quarantined_rows": 11795,
+  "files": 5,
+  "quality_dimensions": 6,
+  "defined_kpis": 17,
+  "kpis": {
+    "claim_segments": 847261,
+    "claiming_people": 86720,
+    "record_payment_cents": 84058601000,
+    "mean_segment_cents": 99212.16838730923,
+    "zero_payment_segments": 31886,
+    "negative_adjustment_segments": 2609,
+    "identified_providers": 6814,
+    "mean_span_days": 1.7073617220667539,
+    "negative_adjustment_cents": -11738000,
+    "unique_claims": 847261,
+    "claiming_beneficiary_years": 194417,
+    "median_segment_cents": 8000.0,
+    "enrolled_beneficiary_years": 343858,
+    "enrolled_people": 116395,
+    "segments_per_beneficiary_year": 2.4639851333980887,
+    "claims_per_beneficiary_year": 2.4639851333980887,
+    "claiming_beneficiary_year_share_pct": 56.5399089158897
+  },
+  "reconciliation": {
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "fact_segments": 847261,
+    "enriched_segments": 847261,
+    "accepted_cents": 84058601000,
+    "accepted_staged_cents": 84058601000,
+    "raw_parseable_cents": 85955019000,
+    "quarantined_parseable_cents": 1896418000,
+    "nonparseable_or_blank_payments": 0
+  },
+  "seconds": {
+    "ingest": 22.918,
+    "quality_and_warehouse": 15.787,
+    "aggregate_export_verify": 22.107,
+    "total": 60.811
+  },
+  "peak_process_rss_mib": 104.91,
+  "warehouse_bytes": 509992960,
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

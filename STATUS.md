@@ -1,3 +1,9 @@
-# Status
+# Insurance BI status
 
-Core SQLite warehouse, integer-cent accounting, KPI overview, five quality dimensions, date/currency parsing, staging normalization, CLI fixture artifact, and local Streamlit dashboard implemented. CMS source data remains blocked pending lawful local acquisition and user-guide verification.
+- [x] Official CMS archives downloaded and matched to one year/sample cohort
+- [x] Full benchmark over Sample 2, 2008–2010
+- [x] SQLite warehouse / row and exact-cent reconciliation
+- [x] Six data-quality dimensions applied to eligible inputs
+- [x] Business KPIs, five functional Streamlit dashboard tabs and CSV exports
+- [x] Regression tests and reproducible aggregate evidence
+- [ ] Power BI Desktop verified native workbook: deliberately deferred

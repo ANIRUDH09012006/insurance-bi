@@ -1,0 +1,5 @@
+kind,dimension,rule,severity,affected
+claim,completeness,required_missing,error,11261
+claim,outlier_monitoring,payment_iqr_fence,warning,117300
+claim,payment_monitoring,negative_adjustment,info,2615
+claim,validity,malformed_required,error,534
