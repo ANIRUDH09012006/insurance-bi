@@ -1,0 +1,45 @@
+{
+  "beneficiary_years": 343858,
+  "segments": 847261,
+  "utilization_buckets": 4,
+  "segment_year_cells": 12,
+  "segmentation_reconciles": true,
+  "holdout_periods": 24,
+  "holdout_start": "2010-01",
+  "holdout_end": "2010-12",
+  "forecast": {
+    "inpatient": {
+      "seasonal_naive": {
+        "mae_segments": 979.083,
+        "wape_pct": 86.933
+      },
+      "trailing_mean": {
+        "mae_segments": 264.528,
+        "wape_pct": 23.487
+      },
+      "seasonal_level": {
+        "mae_segments": 225.257,
+        "wape_pct": 20.001
+      }
+    },
+    "outpatient": {
+      "seasonal_naive": {
+        "mae_segments": 12425.333,
+        "wape_pct": 85.748
+      },
+      "trailing_mean": {
+        "mae_segments": 2804.25,
+        "wape_pct": 19.352
+      },
+      "seasonal_level": {
+        "mae_segments": 2529.018,
+        "wape_pct": 17.453
+      }
+    }
+  },
+  "anomaly_flags": 3,
+  "anomaly_eligible_periods": 24,
+  "anomaly_labels_available": false,
+  "local_bi_csv_exports": 3,
+  "analytics_seconds": 2.847
+}

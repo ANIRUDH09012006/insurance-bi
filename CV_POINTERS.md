@@ -1,10 +1,9 @@
-# Insurance Business Intelligence & Data Quality Warehouse | Python, SQLite/SQL, pandas, Streamlit, Plotly
+# Insurance BI, Data Quality & Claims Forecasting | Python, PostgreSQL, SQLite, SQL, pandas, Streamlit, Plotly
 
-- Processed 1.20M public synthetic Medicare records from five CMS archives in 60.8 seconds using a streaming SQLite ETL pipeline.
-- Quarantined 11,795 incomplete or out-of-window claim rows by auditing six data-quality dimensions before warehouse loading.
-- Reconciled 847,261 accepted claim segments and their exact payment totals across six year-by-service groups with an independent source CSV check.
-- Built five interactive BI dashboards spanning 17 SQL-backed KPIs with validated filters and downloadable aggregate reports.
+- Processed 1.20M official synthetic Medicare records in 60.8 seconds using a streaming SQLite ETL pipeline and six data-quality checks.
+- Reconciled 847,261 accepted claim segments and exact payment totals across six year-by-service groups in a PostgreSQL star warehouse.
+- Achieved 20.0% inpatient and 17.5% outpatient WAPE on 24 rolling holdout predictions using a prior-only seasonal-level forecasting method.
+- Built five SQL-backed BI dashboards covering 17 KPIs and segmented 343,858 beneficiary-years into four utilization groups.
 
-Numbers describe a local benchmark on official synthetic CMS data, not an
-insurer's real operations. Runtime is one recorded Linux cloud CPU run; two
-runs are published. No Power BI Desktop claim.
+Performance measured on a local single-worker cloud CPU run. Data are
+synthetic; no clinical, fraud, Power BI Desktop or BigQuery validation claim.

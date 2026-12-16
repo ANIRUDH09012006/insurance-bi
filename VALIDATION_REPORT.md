@@ -68,3 +68,59 @@ Tests exercise independent fixture outcomes, duplicate/quarantine policies,
 outlier eligibility/retention, ID/date/payment validation, exact SQL KPI tests,
 bound filters and Streamlit tab/filter interaction. All metrics describe
 synthetic CMS rows, not real patient records. Power BI Desktop was not tested.
+
+## Advanced analytics evidence
+
+The original local SQLite benchmark above is preserved. The advanced path
+re-imports its verified fact and beneficiary-year grain into PostgreSQL
+using streaming COPY in one transaction. Counts and integer payment totals
+must match every year/type cell and beneficiary-year count. SQL timing uses
+a warm-up followed by three client-observed fetches per statement. It is not
+a database-only latency SLA, and it does not establish a speedup over SQLite.
+
+Utilization rules (0, 1–2, 3–9, or 10+ accepted facility claim segments per
+beneficiary-year) reconcile exactly to 343,858 beneficiary-years and 847,261
+claim segments in 12 year/bucket cells. This is a descriptive segmentation,
+not a learned clinical or customer-efficiency model.
+
+For forecasting, evaluate the first 24 months as warm-up and predict January
+through December 2010 one month at a time for each claim type. Only prior
+actuals are seen before a prediction. The seasonal-level variant adjusts the
+prior year's equivalent month by the median of the last three prior YoY
+ratios. Baselines are prior-year naive and trailing three-month mean. The
+following figures are observed on this synthetic historical split:
+
+| Claim type | Prior-year naive WAPE | Trailing mean WAPE | Seasonal-level WAPE | Seasonal-level MAE |
+|---|---:|---:|---:|---:|
+| Inpatient | 86.933% | 23.487% | 20.001% | 225.257 segments |
+| Outpatient | 85.748% | 19.352% | 17.453% | 2,529.018 segments |
+
+WAPE divides summed absolute errors by total observed segments. These are
+retrospective baseline comparisons, not a promise of generalization or model
+selection on a separate validation set. Outlier monitoring is label-free:
+3 of 24 month/type observations crossed the 3.5 robust-z threshold using
+past seasonal residuals. This is not a clinical, fraud, or precision metric.
+
+## Executed PostgreSQL, dashboard and local export checks
+
+On local PostgreSQL 17.4, SQLite-to-PostgreSQL COPY plus
+control checks loaded 847,261 claim segments and 343,858
+beneficiary-years in 40.886 seconds. All
+6 year/type controls matched exactly. Replaying the very same
+source manifest skipped insertion and reverified all controls in
+0.384 seconds. A different source sample has
+not been tested in this benchmark.
+
+| SQL query | Warm median fetch time (milliseconds) |
+|---|---:|
+| payment by year type | 345.780 |
+| monthly utilization | 2429.948 |
+| beneficiary state segments | 845.656 |
+| adjustment mix | 312.574 |
+
+The full dataset AppTest covered all five dashboard tabs and the new executive
+panel. Local export verification checked all 847,261 fact rows, 343,858
+beneficiary-year keys and 1,096 date keys, and re-summed payment cents. Nine
+regression tests passed. See [advanced evidence](evidence/advanced/).
+The publish timer excludes the previous audited SQLite build, query benchmark,
+and any downloads. No Power BI Desktop or BigQuery execution was performed.

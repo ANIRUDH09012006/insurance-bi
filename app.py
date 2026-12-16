@@ -52,7 +52,8 @@ def frame(key):
     return table
 
 def plot(table, title, x, y, kind="bar", **kwargs):
-    if table.empty or x not in table or y not in table or not table[y].notna().any():
+    ys = y if isinstance(y,list) else [y]
+    if table.empty or x not in table or not all(col in table for col in ys) or not table[ys].notna().to_numpy().any():
         st.caption(f"{title}: no comparable data.")
         return
     fig=getattr(px,kind)(table,x=x,y=y,title=title,**kwargs)
@@ -123,3 +124,21 @@ with st.expander("KPI definitions and benchmark scope"):
     st.json(DEFINITIONS,expanded=False)
     meta=json.loads((run_dir/"metrics.json").read_text())
     st.write(f"Official public synthetic CMS DE-SynPUF: sample {meta['sample']}; source rows {meta['source_rows']:,}.")
+
+with st.expander("Advanced executive analysis: utilization and temporal evaluation"):
+    analytics = Path(st.text_input("Advanced run directory", "outputs/runs/cms-advanced")).expanduser().resolve()
+    if not (analytics/"metrics.json").exists() or not (analytics/"holdout_months.csv").exists():
+        st.caption("Build the optional analysis with python -m src.advanced_analytics RUN_DIR OUTPUT_DIR.")
+    else:
+        st.caption("Synthetic sample only. This is an independent unfiltered analysis. Anomaly flags are not fraud labels.")
+        adv=json.loads((analytics/"metrics.json").read_text())
+        st.metric("Rolling holdout predictions",adv["holdout_periods"])
+        holdout=pd.read_csv(analytics/"holdout_months.csv")
+        choice=st.selectbox("Evaluation claim type",sorted(holdout.claim_type.unique()))
+        selection=holdout[holdout.claim_type==choice]
+        plot(selection,"Observed and prior-only seasonal forecast","month",["actual","seasonal_naive","seasonal_level"],"line")
+        st.dataframe(pd.DataFrame(adv["forecast"][choice]).T)
+        st.dataframe(selection[selection["anomaly_flag"].eq(True)],hide_index=True)
+        utilization=pd.read_csv(analytics/"utilization_segments.csv")
+        plot(utilization,"Beneficiary-years by facility utilization","year","beneficiary_years",color="segment",barmode="group")
+        export(utilization,"advanced_utilization")

@@ -1,0 +1,50 @@
+{
+  "sample": 2,
+  "status": "loaded",
+  "postgres_version": "17.4",
+  "source_rows": 1202914,
+  "fact_rows": 847261,
+  "beneficiary_years": 343858,
+  "payment_cents": 84058601000,
+  "control_groups": 6,
+  "reconciliation_exact": true,
+  "publish_and_reconcile_seconds": 40.886,
+  "query_timings": {
+    "payment_by_year_type": {
+      "median_client_ms": 345.78,
+      "runs_ms": [
+        345.78,
+        365.669,
+        315.468
+      ],
+      "result_rows": 6
+    },
+    "monthly_utilization": {
+      "median_client_ms": 2429.948,
+      "runs_ms": [
+        2455.505,
+        2429.948,
+        2375.501
+      ],
+      "result_rows": 72
+    },
+    "beneficiary_state_segments": {
+      "median_client_ms": 845.656,
+      "runs_ms": [
+        844.194,
+        856.878,
+        845.656
+      ],
+      "result_rows": 52
+    },
+    "adjustment_mix": {
+      "median_client_ms": 312.574,
+      "runs_ms": [
+        297.885,
+        312.574,
+        357.846
+      ],
+      "result_rows": 2
+    }
+  }
+}

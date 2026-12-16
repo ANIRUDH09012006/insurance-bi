@@ -48,5 +48,160 @@
   "warehouse_bytes": 509992960,
   "python": "3.12.16",
   "sqlite": "3.55.0",
-  "environment": "Linux-6.18.64-x86_64-with-glibc2.41"
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "advanced": {
+    "postgres_load": {
+      "sample": 2,
+      "status": "loaded",
+      "postgres_version": "17.4",
+      "source_rows": 1202914,
+      "fact_rows": 847261,
+      "beneficiary_years": 343858,
+      "payment_cents": 84058601000,
+      "control_groups": 6,
+      "reconciliation_exact": true,
+      "publish_and_reconcile_seconds": 40.886,
+      "query_timings": {
+        "payment_by_year_type": {
+          "median_client_ms": 345.78,
+          "runs_ms": [
+            345.78,
+            365.669,
+            315.468
+          ],
+          "result_rows": 6
+        },
+        "monthly_utilization": {
+          "median_client_ms": 2429.948,
+          "runs_ms": [
+            2455.505,
+            2429.948,
+            2375.501
+          ],
+          "result_rows": 72
+        },
+        "beneficiary_state_segments": {
+          "median_client_ms": 845.656,
+          "runs_ms": [
+            844.194,
+            856.878,
+            845.656
+          ],
+          "result_rows": 52
+        },
+        "adjustment_mix": {
+          "median_client_ms": 312.574,
+          "runs_ms": [
+            297.885,
+            312.574,
+            357.846
+          ],
+          "result_rows": 2
+        }
+      }
+    },
+    "postgres_repeat": {
+      "sample": 2,
+      "status": "already_loaded",
+      "postgres_version": "17.4",
+      "source_rows": 1202914,
+      "fact_rows": 847261,
+      "beneficiary_years": 343858,
+      "payment_cents": 84058601000,
+      "control_groups": 6,
+      "reconciliation_exact": true,
+      "publish_and_reconcile_seconds": 0.384,
+      "query_timings": {
+        "payment_by_year_type": {
+          "median_client_ms": 233.419,
+          "runs_ms": [
+            233.419,
+            212.558,
+            389.588
+          ],
+          "result_rows": 6
+        },
+        "monthly_utilization": {
+          "median_client_ms": 2292.33,
+          "runs_ms": [
+            2292.33,
+            2204.202,
+            2561.736
+          ],
+          "result_rows": 72
+        },
+        "beneficiary_state_segments": {
+          "median_client_ms": 787.336,
+          "runs_ms": [
+            847.774,
+            787.336,
+            717.964
+          ],
+          "result_rows": 52
+        },
+        "adjustment_mix": {
+          "median_client_ms": 299.77,
+          "runs_ms": [
+            401.889,
+            299.77,
+            294.739
+          ],
+          "result_rows": 2
+        }
+      }
+    },
+    "analytics": {
+      "beneficiary_years": 343858,
+      "segments": 847261,
+      "utilization_buckets": 4,
+      "segment_year_cells": 12,
+      "segmentation_reconciles": true,
+      "holdout_periods": 24,
+      "holdout_start": "2010-01",
+      "holdout_end": "2010-12",
+      "forecast": {
+        "inpatient": {
+          "seasonal_naive": {
+            "mae_segments": 979.083,
+            "wape_pct": 86.933
+          },
+          "trailing_mean": {
+            "mae_segments": 264.528,
+            "wape_pct": 23.487
+          },
+          "seasonal_level": {
+            "mae_segments": 225.257,
+            "wape_pct": 20.001
+          }
+        },
+        "outpatient": {
+          "seasonal_naive": {
+            "mae_segments": 12425.333,
+            "wape_pct": 85.748
+          },
+          "trailing_mean": {
+            "mae_segments": 2804.25,
+            "wape_pct": 19.352
+          },
+          "seasonal_level": {
+            "mae_segments": 2529.018,
+            "wape_pct": 17.453
+          }
+        }
+      },
+      "anomaly_flags": 3,
+      "anomaly_eligible_periods": 24,
+      "anomaly_labels_available": false,
+      "local_bi_csv_exports": 3,
+      "analytics_seconds": 2.847
+    },
+    "advanced_ui": {
+      "base_dashboard_tabs": 5,
+      "advanced_executive_panel": true,
+      "power_bi_csv_verified_claim_rows": 847261,
+      "power_bi_csv_verified_beneficiary_years": 343858,
+      "power_bi_csv_date_keys": 1096,
+      "power_bi_desktop_verified": false
+    }
+  }
 }

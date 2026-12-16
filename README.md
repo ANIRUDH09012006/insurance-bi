@@ -65,3 +65,29 @@ the published 2010 sample composition and attrition.
 
 See [validation and reproducible metrics](VALIDATION_REPORT.md),
 [CV pointers](CV_POINTERS.md), and [upgrade backlog](UPGRADE_BACKLOG.md).
+
+## Advanced PostgreSQL and analytics
+
+The local path is **CMS archives → audited SQLite snapshot → transactional
+PostgreSQL star schema → SQL aggregates**. A separate reproducible command
+computes utilization segments, rolling monthly forecasts and unsupervised
+anomaly flags, optionally creating three Power BI-compatible CSVs.
+
+```bash
+python -m pip install -r requirements-postgres.txt
+# Start an isolated local PostgreSQL database; configure PGHOST, PGPORT,
+# PGUSER and PGDATABASE for a role permitted to create a schema.
+python -m src.postgres_star outputs/runs/cms-sample-2
+python -m src.advanced_analytics outputs/runs/cms-sample-2 outputs/runs/cms-advanced --export-star
+python -m scripts.check_advanced_run outputs/runs/cms-sample-2 outputs/runs/cms-advanced
+```
+
+PostgreSQL stores one claim segment per sample, date and claim-type dimensions,
+and a beneficiary-year dimension. Identical source manifests re-run without
+inserting facts, and the row, cent, and beneficiary-year controls still run.
+The application rejects changed manifests under an existing sample ID; it never
+replaces an existing batch silently. New-sample insertion is designed but the
+published benchmark measures one Sample 2 batch and its duplicate replay.
+The advanced Streamlit executive panel is separate from its five existing tabs.
+The CSVs are local-only. See [Power BI](docs/POWER_BI_ADVANCED.md) and
+[BigQuery SQL](sql/bigquery_facility_kpis.sql) for templates, not tested cloud integrations.
