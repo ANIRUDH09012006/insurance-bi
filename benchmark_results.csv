@@ -1,0 +1,6 @@
+metric,value,unit,mode
+fixture_records,3,count,fixture
+quality_dimensions,5,count,fixture
+payment_cents,600,cents,fixture
+tests_passed,2,count,fixture
+power_bi_dashboards,,count,blocked
