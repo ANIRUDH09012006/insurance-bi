@@ -145,3 +145,11 @@ python -m scripts.check_advanced_run outputs/runs/cms-sample-2 outputs/runs/cms-
 
 The native Power BI Desktop workbook, BigQuery jobs and Delta Lake parity
 checks still require verification in their respective environments.
+
+## Delta fact replay
+
+Delta Lake version 0 was materialized from the full 847,261-segment BI CSV
+with delta-rs 1.2.1. It reproduced all six independently calculated
+coverage-year/type counts and 84,058,601,000 total integer cents. The
+publication utility verifies parity before exposing the output directory.
+Native Power BI Desktop and BigQuery execution remain external checks.
