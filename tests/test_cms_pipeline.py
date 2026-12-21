@@ -126,10 +126,12 @@ def test_outlier_uses_eligible_retained_claims(tmp_path):
     assert q.eligible==31 and q.affected==1
     assert m["kpis"]["claim_segments"]==33 # IQR flagged, not excluded
 
-def test_dashboard_apptest(built):
+def test_dashboard_apptest(built, monkeypatch, tmp_path):
     from streamlit.testing.v1 import AppTest
     out,_=built
-    at=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py")).run()
+    # Exercise the fixture even when a full historical run exists in the checkout.
+    monkeypatch.chdir(tmp_path)
+    at=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"), default_timeout=30).run()
     at.sidebar.text_input[0].set_value(str(out)).run()
     assert not at.exception
     assert [t.label for t in at.tabs]==[

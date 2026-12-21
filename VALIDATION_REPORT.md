@@ -124,3 +124,24 @@ beneficiary-year keys and 1,096 date keys, and re-summed payment cents. Nine
 regression tests passed. See [advanced evidence](evidence/advanced/).
 The publish timer excludes the previous audited SQLite build, query benchmark,
 and any downloads. No Power BI Desktop or BigQuery execution was performed.
+
+## Independent cloud replay
+
+The five downloaded archives matched the published source digests. The
+independent CSV-to-SQLite check reconciled all six year/type cells at exactly
+847,261 segments and 84,058,601,000 cents. The row audit accounted for
+1,202,914 staged rows and 11,795 quarantined claim rows. The quality table
+contains six eligible dimensions. The CSV exports passed fact-to-dimension
+key checks against 343,858 beneficiary-years and 1,096 calendar days. The
+five Streamlit tabs and advanced forecast panel passed AppTest.
+
+```bash
+python -m src.cli download --sample 2
+python -m src.cli build --sample 2
+python -m scripts.verify_sample2 data/cms-sample-2 outputs/runs/cms-sample-2
+python -m src.advanced_analytics outputs/runs/cms-sample-2 outputs/runs/cms-advanced --export-star
+python -m scripts.check_advanced_run outputs/runs/cms-sample-2 outputs/runs/cms-advanced
+```
+
+The native Power BI Desktop workbook, BigQuery jobs and Delta Lake parity
+checks still require verification in their respective environments.
