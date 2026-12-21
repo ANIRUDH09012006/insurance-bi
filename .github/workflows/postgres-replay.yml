@@ -1,0 +1,51 @@
+name: CMS PostgreSQL replay
+on:
+  push:
+    branches: [cv-reproduction]
+    paths:
+      - .github/workflows/postgres-replay.yml
+      - src/postgres_star.py
+      - src/cms_pipeline.py
+      - sql/cms_schema.sql
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Reconcile source CSV, SQLite and PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements.txt -r requirements-postgres.txt pyarrow==19.0.1
+          python -m src.cli download --sample 2
+          python -m src.cli build --sample 2
+          python -m scripts.verify_sample2 data/cms-sample-2 outputs/runs/cms-sample-2
+          export PGPASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(24))')"
+          export PGHOST=127.0.0.1 PGPORT=5439 PGUSER=postgres PGDATABASE=postgres
+          docker run -d --name cms-postgres -p 127.0.0.1:5439:5432 \
+            -e POSTGRES_PASSWORD="$PGPASSWORD" postgres:16
+          trap 'docker stop cms-postgres' EXIT
+          for probe in {1..30}; do
+            if docker exec cms-postgres pg_isready -h 127.0.0.1 -U postgres; then break; fi
+            sleep 2
+          done
+          python -m src.postgres_star outputs/runs/cms-sample-2 > publish.json
+          python -m src.postgres_star outputs/runs/cms-sample-2 > repeat.json
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          for file, state in [('publish.json', 'loaded'), ('repeat.json', 'already_loaded')]:
+              result = json.loads(Path(file).read_text())
+              assert result['status'] == state and result['reconciliation_exact']
+              assert result['control_groups'] == 6 and result['fact_rows'] == 847261
+              assert result['payment_cents'] == 84058601000
+              assert result['beneficiary_years'] == 343858
+              print(json.dumps(result))
+          PY
