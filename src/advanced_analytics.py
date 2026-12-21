@@ -48,6 +48,21 @@ def write_query(db,path,sql):
         w.writerow([c[0] for c in cur.description])
         w.writerows(cur)
 
+def export_power_bi(db, out):
+    # Actual source IDs remain synthetic. This optional export stays local.
+    write_query(db,out/"BI_BeneficiaryYear.csv","""SELECT year||':'||ben beneficiary_year_key,
+        year,sex,state,ben beneficiary_id FROM dim""")
+    write_query(db,out/"BI_Claims.csv","""SELECT year||':'||ben beneficiary_year_key,
+        start service_date,type claim_type,type||':'||claim claim_key,segment,cents payment_cents,
+        ben beneficiary_id,year coverage_year,provider provider_code,
+        CAST(julianday(end)-julianday(start) AS INTEGER) span_days
+        FROM fact""")
+    write_query(db,out/"BI_Date.csv","""WITH RECURSIVE date_span(day, last_day) AS
+        (SELECT MIN(start), MAX(start) FROM fact UNION ALL
+         SELECT DATE(day,'+1 day'), last_day FROM date_span WHERE day<last_day)
+        SELECT day service_date, CAST(substr(day,1,4) AS INTEGER) year FROM date_span WHERE day IS NOT NULL""")
+
+
 def monthly_data(db):
     runs=defaultdict(list)
     for kind,month,n in db.execute(
@@ -88,15 +103,7 @@ def advanced(source,out,export_star=False):
             writer.writerows(results)
         analytic_time=perf_counter()-t
         if export_star:
-            # Actual source IDs remain synthetic. This optional export stays local.
-            write_query(db,out/"BI_BeneficiaryYear.csv","SELECT year||':'||ben beneficiary_year_key,year,sex,state FROM dim")
-            write_query(db,out/"BI_Claims.csv","""SELECT year||':'||ben beneficiary_year_key,
-                start service_date,type claim_type,type||':'||claim claim_key,segment,cents payment_cents
-                FROM fact""")
-            write_query(db,out/"BI_Date.csv","""WITH RECURSIVE date_span(day, last_day) AS
-                (SELECT MIN(start), MAX(start) FROM fact UNION ALL
-                 SELECT DATE(day,'+1 day'), last_day FROM date_span WHERE day<last_day)
-                SELECT day service_date, CAST(substr(day,1,4) AS INTEGER) year FROM date_span WHERE day IS NOT NULL""")
+            export_power_bi(db, out)
     m={"beneficiary_years":expected,"segments":claims,"utilization_buckets":len({r[1] for r in seg}),
        "segment_year_cells":len(seg),"segmentation_reconciles":True,
        "holdout_periods":len(results),"holdout_start":min(r["month"] for r in results),
