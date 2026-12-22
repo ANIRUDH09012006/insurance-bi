@@ -23,6 +23,12 @@ No raw CSV or local database is committed.
 | SQLite foreign key violations | 0 |
 | Regression tests | 7 passing |
 
+The branch also includes a versioned correction ledger. It applies insert,
+update and delete events under one SQLite transaction, ignores exact
+replays, rejects stale versions, and rolls back the full batch on a conflict.
+Two focused tests passed for these cases. This is a local correction engine;
+it does not verify external CMS correction feeds.
+
 The quarantined rows split into 11,261 with missing start/end fields and 534
 with claim start years outside 2008–2010; neither is evidence of insurer error.
 IQR outliers were 117,300 of 847,261 eligible segments (13.84%); this is an
