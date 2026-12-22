@@ -1,7 +1,7 @@
 # Upgrade backlog
 
 - Native Power BI Desktop verification: no Windows/Desktop available; recreate from SQL exports and validate against the actual evidence ([handoff](docs/POWER_BI.md)). No verified PBIX.
-- Direct fact/dimension CSV export for a temporal Power BI star model and verified DAX measures. Existing exports are aggregate-only.
+- [x] Direct fact/dimension/date CSV export for a temporal Power BI star model is implemented by `src/advanced_analytics.py --export-star`; native PBIX/DAX execution remains external.
 - Queue carrier and prescription events only as an explicit separate schema/grain. The benchmark covers two facility claim types, not the entire CMS sample's eight files or all Medicare.
 - Add dictionary-backed reference code checks, independent claim ground truth (not public), unit-level accuracy, ongoing source freshness and verified true clinical length of stay. IQR signals are not a substitute for accuracy or fraud detection.
 - Include per-field completeness/validity cause breakdowns, row-level quarantine export to local-only storage, and source-specific quality files if needed. Currently separate rule traces are in SQLite.
