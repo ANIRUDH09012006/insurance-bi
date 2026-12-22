@@ -153,3 +153,9 @@ with delta-rs 1.2.1. It reproduced all six independently calculated
 coverage-year/type counts and 84,058,601,000 total integer cents. The
 publication utility verifies parity before exposing the output directory.
 Native Power BI Desktop and BigQuery execution remain external checks.
+## Cloud regression checkpoint
+
+The local CMS, quality, KPI and advanced analytics regression suite passed
+9 tests in the current checkout. The PostgreSQL star replay remains covered
+by the passing CI workflow linked below; native Power BI Desktop and BigQuery
+execution still require their respective external runtimes.
