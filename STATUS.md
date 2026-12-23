@@ -8,9 +8,9 @@
 - [x] Regression tests and reproducible aggregate evidence
 - [ ] Power BI Desktop verified native workbook: deliberately deferred
 
-Fresh Windows verification (Python 3.12.10): `.venv/Scripts/python.exe -m pytest -q` -> 12 passed. Native Power BI Desktop and authorized BigQuery remain blocked by unavailable external systems.
+Fresh Windows verification (Python 3.12.10): `.venv/Scripts/python.exe -m pytest -q` -> 13 passed. The official 64-bit Power BI Desktop installer was downloaded and installed, and the process launched. The managed computer surface did not expose a controllable native window, so no PBIX or DAX execution was claimed. Neither `gcloud` nor `bq` is installed, and no authorized BigQuery project is available.
 
-Backlog audit: `export_power_bi()` already writes direct beneficiary-year, claim-fact, and date-dimension CSVs with stable keys and measures; the direct export item is complete in source. Native PBIX/DAX execution is not claimed.
+Backlog audit: `export_power_bi()` already writes direct beneficiary-year, claim-fact, and date-dimension CSVs with stable keys and measures. The export checker now validates physical counts, duplicate keys, and orphan relationships. Native PBIX/DAX execution is not claimed.
 
 ## Advanced upgrade
 - Forecasting, segmentation, anomaly monitoring, and three local BI CSV exports.
