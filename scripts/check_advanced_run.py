@@ -4,6 +4,7 @@ import csv
 import json
 import sys
 from streamlit.testing.v1 import AppTest
+from scripts.manifest_csv_tables import validate_star_exports
 
 source,advanced=map(Path,sys.argv[1:3])
 baseline=json.loads((source/"metrics.json").read_text())
@@ -26,6 +27,9 @@ with (advanced/"BI_Claims.csv").open() as f:
         cents+=int(row["payment_cents"])
 assert n==baseline["kpis"]["claim_segments"] and cents==baseline["kpis"]["record_payment_cents"]
 assert len(keys)==baseline["kpis"]["enrolled_beneficiary_years"]
+star = validate_star_exports(advanced)
+assert star["valid"], star
 print(json.dumps({"base_dashboard_tabs":len(app.tabs),"advanced_executive_panel":True,
     "power_bi_csv_verified_claim_rows":n,"power_bi_csv_verified_beneficiary_years":len(keys),
-    "power_bi_csv_date_keys":len(dates),"power_bi_desktop_verified":False},indent=2))
+    "power_bi_csv_date_keys":len(dates),"power_bi_star_integrity":star,
+    "power_bi_desktop_verified":False},indent=2))

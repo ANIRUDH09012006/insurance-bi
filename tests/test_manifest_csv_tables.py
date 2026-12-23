@@ -1,6 +1,6 @@
 import json
 
-from scripts.manifest_csv_tables import build_manifest
+from scripts.manifest_csv_tables import build_manifest, validate_star_exports
 
 
 def test_manifest_records_identity_counts_and_nulls(tmp_path):
@@ -19,3 +19,10 @@ def test_manifest_is_json_serializable(tmp_path):
     (tmp_path / "BI_Date.csv").write_text("service_date\n2020-01-01\n", encoding="utf-8")
     result = build_manifest(tmp_path)
     assert json.loads(json.dumps(result))["tables"][0]["rows"] == 1
+
+def test_star_validation_checks_keys_and_orphans(tmp_path):
+    (tmp_path / "BI_Claims.csv").write_text("beneficiary_year_key,service_date,claim_key,payment_cents\n2020:A,2020-01-01,C1,10\n", encoding="utf-8")
+    (tmp_path / "BI_BeneficiaryYear.csv").write_text("beneficiary_year_key\n2020:A\n", encoding="utf-8")
+    (tmp_path / "BI_Date.csv").write_text("service_date\n2020-01-01\n", encoding="utf-8")
+    result = validate_star_exports(tmp_path)
+    assert result["valid"] and result["claim_rows"] == 1
