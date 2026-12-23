@@ -1,5 +1,5 @@
 # Power BI advanced integration (Desktop not executed)
-The advanced analytics command can export three local CSV tables from the verified synthetic warehouse. Import via Get Data > Text/CSV; set service_date to Date and payment_cents to Whole Number. Create single-direction many-to-one relationships from BI_Claims to BI_Date on service_date and to BI_BeneficiaryYear on beneficiary_year_key. Mark BI_Date as the date table; avoid connecting the dimensions to each other. Neither DAX runtime nor native .pbix was verified.
+The advanced analytics command can export three local CSV tables from the verified synthetic warehouse. Import via Get Data > Text/CSV; set service_date to Date, coverage_year to Whole Number, and payment_cents to Whole Number. Create single-direction many-to-one relationships from BI_Claims to BI_Date on service_date and to BI_BeneficiaryYear on beneficiary_year_key. Mark BI_Date as the date table and avoid connecting the dimensions to each other. Native .pbix and DAX runtime evidence remain pending until Power BI Desktop is available.
 
 DAX measures (add individually; untested in Desktop):
 ```dax
